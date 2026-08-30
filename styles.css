@@ -1,0 +1,149 @@
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f 0%, #2d2b55 100%);
+  color: #f2f2f7;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin: 0 0 16px;
+}
+
+/* ---------- Calculator shell ---------- */
+.calculator {
+  background: #2a2a3c;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Display ---------- */
+.display {
+  background: #16161f;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  text-align: right;
+  overflow: hidden;
+}
+
+.history {
+  font-size: 0.9rem;
+  color: #8b8ba3;
+  min-height: 1.2em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Keypad ---------- */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #f2f2f7;
+  background: #3a3a52;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+.key:hover {
+  filter: brightness(1.2);
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key:focus-visible {
+  outline: 2px solid #7c7cff;
+  outline-offset: 2px;
+}
+
+/* Accent keys */
+.operator {
+  background: #5c5ce0;
+}
+
+.clear {
+  background: #e05c6e;
+}
+
+.equals {
+  background: #2fae72;
+}
+
+.sign,
+.percent,
+.back {
+  background: #33334a;
+  color: #c9c9dd;
+}
+
+/* ---------- Hint ---------- */
+.hint {
+  font-size: 0.8rem;
+  color: #8b8ba3;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+kbd {
+  background: #3a3a52;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: inherit;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 360px) {
+  .result {
+    font-size: 2rem;
+  }
+
+  .key {
+    padding: 14px 0;
+    font-size: 1.05rem;
+  }
+}

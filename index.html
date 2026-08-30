@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Calculator</h1>
+
+    <section class="calculator" aria-label="Calculator">
+      <!-- Display -->
+      <div class="display" id="display">
+        <div class="history" id="history" aria-live="polite">&nbsp;</div>
+        <output class="result" id="result" for="history">0</output>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad">
+        <button class="key clear" data-action="clear">AC</button>
+        <button class="key sign" data-action="sign">±</button>
+        <button class="key percent" data-action="percent">%</button>
+        <button class="key operator" data-value="/">÷</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key operator" data-value="*">×</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key operator" data-value="-">−</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key operator" data-value="+">+</button>
+
+        <button class="key" data-value="0">0</button>
+        <button class="key" data-value=".">.</button>
+        <button class="key back" data-action="backspace">⌫</button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <p class="hint">
+      Keyboard works too: digits, <kbd>+ − * /</kbd>, <kbd>Enter</kbd> = equals,
+      <kbd>Backspace</kbd> = delete, <kbd>Esc</kbd> = clear.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
