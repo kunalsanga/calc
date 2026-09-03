@@ -14,6 +14,9 @@
   const themeToggleBtn = document.getElementById("theme-toggle");
   const themeIcon = document.getElementById("theme-icon");
   const toastEl = document.getElementById("toast");
+  const appEl = (typeof document.querySelector === "function")
+    ? document.querySelector(".app")
+    : null;
 
   const MAX_DIGITS = 14;
   const MAX_HISTORY = 50;
@@ -68,8 +71,10 @@
 
   function flashResult() {
     resultEl.classList.remove("flash");
-    // Force reflow so the animation restarts on consecutive updates
-    void resultEl.offsetWidth;
+    if (typeof resultEl.offsetWidth === "number") {
+      // Force reflow so the animation restarts on consecutive updates
+      void resultEl.offsetWidth;
+    }
     resultEl.classList.add("flash");
   }
 
@@ -82,6 +87,10 @@
     if (hasMemory) tags.push("M");
     indicatorsEl.textContent = tags.join(" ");
     angleBtn.textContent = angleMode === "deg" ? "DEG" : "RAD";
+    if (appEl) {
+      appEl.dataset.angle = angleMode;
+      appEl.dataset.mem = hasMemory ? "1" : "0";
+    }
   }
 
   function setError(message) {
@@ -100,17 +109,20 @@
     renderHistory();
   }
 
+  // Render history list using a DocumentFragment for batched DOM updates
   function renderHistory() {
-    historyListEl.innerHTML = "";
-    history.forEach((entry) => {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < history.length; i++) {
+      const entry = history[i];
       const li = document.createElement("li");
       li.className = "history-entry";
       li.title = "Click to reuse result";
-      li.innerHTML = `
-        <span class="h-expr">${escapeHtml(entry.expression)}</span>
-        <span class="h-eq">=</span>
-        <span class="h-res">${escapeHtml(entry.result)}</span>
-      `;
+      const expr = escapeHtml(entry.expression);
+      const res = escapeHtml(entry.result);
+      li.innerHTML =
+        '<span class="h-expr">' + expr + '</span>' +
+        '<span class="h-eq">=</span>' +
+        '<span class="h-res">' + res + '</span>';
       li.addEventListener("click", () => {
         current = formatNumber(entry.result);
         previous = null;
@@ -119,9 +131,10 @@
         operandStarted = true;
         historyText = "\u00A0";
         updateDisplay();
-      });
-      historyListEl.appendChild(li);
-    });
+      }, { passive: true });
+      frag.appendChild(li);
+    }
+    historyListEl.replaceChildren(frag);
   }
 
   function escapeHtml(s) {
@@ -492,11 +505,25 @@
 
   // ----- Event wiring -----
 
-  document.querySelectorAll(".key").forEach((key) => {
-    key.addEventListener("click", () => {
+  // Delegate clicks to the calculator shell so we attach one listener instead
+  // of N (faster setup, fewer retained closures, smoother first interactions).
+  if (calcEl && typeof calcEl.addEventListener === "function") {
+    calcEl.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!target || typeof target.closest !== "function") return;
+      const key = target.closest(".key");
+      if (!key || (typeof calcEl.contains === "function" && !calcEl.contains(key))) return;
       handleInput(key.dataset.value, key.dataset.action);
     });
-  });
+  } else {
+    // Fallback for non-DOM test harness: attach per-key listeners.
+    (typeof document.querySelectorAll === "function" ? document.querySelectorAll(".key") : [])
+      .forEach((key) => {
+        key.addEventListener("click", () => {
+          handleInput(key.dataset.value, key.dataset.action);
+        });
+      });
+  }
 
   // Keyboard support
   document.addEventListener("keydown", (event) => {
