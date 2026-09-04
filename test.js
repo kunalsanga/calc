@@ -9,6 +9,9 @@ const elements = {
   "history-list": {
     innerHTML: "",
     appendChild(el) { this.innerHTML += (el.outerHTML || ""); },
+    replaceChildren(frag) {
+      this.innerHTML = (frag && frag.children ? frag.children : []).map(c => c.outerHTML || "").join("");
+    },
   },
   calc: { classList: { _set: new Set(), add(c){this._set.add(c);}, remove(c){this._set.delete(c);} } },
   "mem-indicator": { hidden: true },
@@ -83,6 +86,10 @@ global.document = {
   },
   body: { appendChild() {}, removeChild() {} },
   execCommand() {},
+  createDocumentFragment: () => ({
+    children: [],
+    appendChild(child) { this.children.push(child); },
+  }),
 };
 
 vm.runInThisContext(fs.readFileSync("script.js", "utf8"), { filename: "script.js" });
