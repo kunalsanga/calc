@@ -42,6 +42,12 @@
     const stored = (typeof localStorage !== "undefined") && localStorage.getItem("calc-theme");
     if (stored === "light" || stored === "dark") theme = stored;
   } catch (_) { /* ignore */ }
+  // Respect OS-level light/dark preference if no explicit storage
+  if (theme === "dark" && typeof window !== "undefined" && window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    if (!mq.matches) theme = "dark";
+    else theme = "light";
+  }
 
   // Running history list (newest last)
   const history = [];
